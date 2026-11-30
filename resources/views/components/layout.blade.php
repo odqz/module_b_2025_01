@@ -42,7 +42,7 @@
       </div>
       @if(Auth::check())
       <div class="header-user">
-        <span class="welcome-text">Welcome, Admin User</span>
+        <span class="welcome-text">Welcome, {{ Auth::user()->name }}</span>
         <form action="/logout" method="post">
           @csrf
           @method('DELETE')

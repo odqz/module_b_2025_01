@@ -1,6 +1,6 @@
 <x-layout>
   <div class="dashboard-layout">
-    <x-sidebar></x-sidebar>
+    <x-sidebar dashboard="active"></x-sidebar>
 
     <div id="content">
       <div class="page-header">
