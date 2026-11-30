@@ -1,6 +1,13 @@
 /* Individual page styles */
-@import url('./login.css');
 @import url('./dashboard.css');
+@import url('./auth/login.css');
+@import url('./events/events.css');
+@import url('./orders/orders.css');
+@import url('./pictures/pictures.css');
+@import url('./settings/categories/categories.css');
+@import url('./settings/picture-sizes/picture-sizes.css');
+@import url('./settings/users/users.css');
+@import url('./settings/settings.css');
 
 /* Custom Fonts */
 @font-face {
