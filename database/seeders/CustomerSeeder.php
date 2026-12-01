@@ -13,8 +13,11 @@ class CustomerSeeder extends Seeder
      */
     public function run(): void
     {
-        $data = json_decode(file_get_contents(database_path('/data/customers.json')), true);
+        $file = fopen(database_path('seeders/data/customers.csv'), 'r');
+        $headers = fgetcsv($file);
 
-        DB::table('customers')->insert($data);
+        while (($row = fgetcsv($file)) !== false) {
+            DB::table('customers')->insert(array_combine($headers, $row));
+        }
     }
 }

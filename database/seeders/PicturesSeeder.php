@@ -13,9 +13,13 @@ class PicturesSeeder extends Seeder
      */
     public function run(): void
     {
-        $data = json_decode(file_get_contents(database_path('/data/pictures.json')), true);
-        $data = array_map(fn($item) => $item + ['note' => null], $data);
+        $file = fopen(database_path('seeders/data/pictures.csv'), 'r');
+        $headers = fgetcsv($file);
 
-        DB::table('pictures')->insert($data);
+        while (($row = fgetcsv($file)) !== false) {
+            $data = array_combine($headers, $row);
+            $data['pic_is_active'] = $data['pic_is_active'] ? 1 : 0;
+            DB::table('pictures')->insert($data);
+        }
     }
 }

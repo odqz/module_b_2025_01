@@ -13,8 +13,11 @@ class OrderPictureSeeder extends Seeder
      */
     public function run(): void
     {
-        $data = json_decode(file_get_contents(database_path('/data/order_pictures.json')), true);
+        $file = fopen(database_path('seeders/data/order_pictures.csv'), 'r');
+        $headers = fgetcsv($file);
 
-        DB::table('order_pictures')->insert($data);
+        while (($row = fgetcsv($file)) !== false) {
+            DB::table('order_pictures')->insert(array_combine($headers, $row));
+        }
     }
 }

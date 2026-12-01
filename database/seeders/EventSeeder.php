@@ -13,8 +13,11 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
-        $data = json_decode(file_get_contents(database_path('/data/events.json')), true);
+        $file = fopen(database_path('seeders/data/events.csv'), 'r');
+        $headers = fgetcsv($file);
 
-        DB::table('events')->insert($data);
+        while (($row = fgetcsv($file)) !== false) {
+            DB::table('events')->insert(array_combine($headers, $row));
+        }
     }
 }

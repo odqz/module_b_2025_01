@@ -13,8 +13,11 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $data = json_decode(file_get_contents(database_path('/data/categories.json')), true);
+        $file = fopen(database_path('seeders/data/categories.csv'), 'r');
+        $headers = fgetcsv($file);
 
-        DB::table('categories')->insert($data);
+        while (($row = fgetcsv($file)) !== false) {
+            DB::table('categories')->insert(array_combine($headers, $row));
+        }
     }
 }
