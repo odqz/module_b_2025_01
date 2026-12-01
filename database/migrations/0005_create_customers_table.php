@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('cust_addr1', 80);
             $table->string('cust_addr2', 80)->nullable();
             $table->string('cust_postcode', 50);
-            $table->string('cust_email', 70);
+            $table->string('cust_email', 70)->unique();
         });
     }
 

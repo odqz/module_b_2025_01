@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id('order_id');
-            $table->foreignId('cust_id')->constrained('customers', 'cust_id')->onDelete('cascade');
+            $table->string('customer_email')->constrained('customers', 'cust_email')->onDelete('cascade');
             $table->date('order_date');
             $table->string('order_note', 250)->nullable();
-            $table->json('order_pictures')->nullable();
         });
     }
 
