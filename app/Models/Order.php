@@ -16,7 +16,7 @@ class Order extends Model
 
     public function customer(): BelongsTo
     {
-        return $this->belongsTo(Customer::class, 'customer_email', 'cust_email');
+        return $this->belongsTo(Customer::class, 'cust_id', 'cust_id');
     }
 
     public function order_pictures(): HasMany

@@ -20,6 +20,6 @@ class Customer extends Model
 
     public function orders(): HasMany
     {
-        return $this->hasMany(Order::class, 'customer_email', 'cust_email');
+        return $this->hasMany(Order::class, 'cust_id', 'cust_id');
     }
 }
