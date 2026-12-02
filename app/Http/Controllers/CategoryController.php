@@ -28,7 +28,13 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'cat_name' => 'required|string|max:60',
+        ]);
+
+        Category::create($validated);
+
+        return redirect()->route('categories.index');
     }
 
     /**

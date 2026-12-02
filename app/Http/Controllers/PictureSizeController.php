@@ -28,7 +28,16 @@ class PictureSizeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'pic_size_label' => 'required|string|max:150',
+            'pic_size_width' => 'required|numeric',
+            'pic_size_height' => 'required|numeric',
+            'pic_size_price' => 'required|numeric',
+        ]);
+
+        PictureSize::create($validated);
+
+        return redirect()->route('picture-sizes.index');
     }
 
     /**
@@ -52,7 +61,16 @@ class PictureSizeController extends Controller
      */
     public function update(Request $request, PictureSize $pictureSize)
     {
-        //
+        $validated = $request->validate([
+            'pic_size_label' => 'required|string|max:150',
+            'pic_size_width' => 'required|numeric',
+            'pic_size_height' => 'required|numeric',
+            'pic_size_price' => 'required|numeric',
+        ]);
+
+        $pictureSize->update($validated);
+
+        return redirect()->route('picture-sizes.index');
     }
 
     /**
@@ -60,6 +78,8 @@ class PictureSizeController extends Controller
      */
     public function destroy(PictureSize $pictureSize)
     {
-        //
+        $pictureSize->delete();
+
+        return redirect()->route('picture-sizes.index');
     }
 }

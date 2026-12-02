@@ -13,15 +13,15 @@
     type="image/png"
     sizes="32x32"
     href="{{ asset('images/favicon/favicon-32x32.png') }}" />
-  <link
+  <!-- <link
     rel="icon"
     type="image/png"
     sizes="16x16"
-    href="{{ asset('images/favicon/favicon-16x16.png') }}" />
+    href="{{ asset('images/favicon/favicon-32x16.png') }}" />
   <link
     rel="apple-touch-icon"
     sizes="180x180"
-    href="{{ asset('images/favicon/apple-touch-icon.png') }}" />
+    href="{{ asset('images/favicon/apple-touch-icon.png') }}" /> -->
 
   <!-- Local FontAwesome -->
   <link rel="stylesheet" href="{{ asset('fontawesome/css/fontawesome.min.css') }}" />
@@ -29,6 +29,7 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+  <script src="{{ asset('js/modal.js') }}"></script>
 </head>
 
 <body>
