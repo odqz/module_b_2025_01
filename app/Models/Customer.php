@@ -7,11 +7,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Customer extends Model
 {
+    protected $primaryKey = 'cust_id';
+
+    protected $guarded = [];
+
     public $timestamps = false;
 
     public function event_accesses(): HasMany
     {
-        return $this->hasMany(EventAccess::class);
+        return $this->hasMany(EventAccess::class, 'cust_id', 'cust_id');
     }
 
     public function orders(): HasMany

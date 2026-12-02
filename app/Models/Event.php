@@ -10,6 +10,8 @@ class Event extends Model
 {
     protected $primaryKey = 'event_id';
 
+    protected $guarded = [];
+
     public $timestamps = false;
 
     public function category(): BelongsTo
@@ -19,11 +21,11 @@ class Event extends Model
 
     public function pictures(): HasMany
     {
-        return $this->hasMany(Picture::class);
+        return $this->hasMany(Picture::class, 'event_id', 'event_id');
     }
 
     public function event_accesses(): HasMany
     {
-        return $this->hasMany(EventAccess::class);
+        return $this->hasMany(EventAccess::class, 'event_id', 'event_id');
     }
 }

@@ -9,6 +9,8 @@ class Category extends Model
 {
     protected $primaryKey = 'cat_id';
 
+    protected $guarded = [];
+
     public $timestamps = false;
 
     public function events(): HasMany
