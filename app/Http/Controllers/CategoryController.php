@@ -12,7 +12,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        return view('settings.categories.index');
+        return view('settings.categories.index', ['categories' => Category::all()]);
     }
 
     /**
@@ -52,7 +52,13 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
-        //
+        $validated = $request->validate([
+            'cat_name' => 'required|string|max:60',
+        ]);
+
+        $category->update($validated);
+
+        return redirect()->route('categories.index');
     }
 
     /**
@@ -60,6 +66,8 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        //
+        $category->delete();
+
+        return redirect()->route('categories.index');
     }
 }

@@ -25,10 +25,10 @@
             @foreach($orders as $order)
               <tr>
                 <td><a href="order-show.html">#ORD-0{{ $order->order_id < 10 ? "0$order->order_id" : $order->order_id }}</a></td>
-                <td>{{}}</td>
-                <td>2025-01-15</td>
+                <td>{{ $order->customer->cust_fname }} {{ $order->customer->cust_lname }}</td>
+                <td>{{ $order->order_date }}</td>
                 <td>N/A</td>
-                <td class="hide-mobile">Rush delivery</td>
+                <td class="hide-mobile">{{ $order->order_note }}</td>
                 <td>£45.00</td>
                 <td>
                   <span class="status-badge status-pending">

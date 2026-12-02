@@ -1,4 +1,4 @@
-order_id,customer_email,order_date,order_note
+order_id,cust_id,order_date,order_note
 1,1,2025-10-27,Sample order note
 2,1,2025-10-07,Another sample order
 3,1,2025-11-10,

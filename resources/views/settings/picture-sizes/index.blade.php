@@ -4,7 +4,7 @@
 
     <div id="content">
       <div class="back-link">
-        <a href="settings.html">
+        <a href="{{ route('settings.index') }}">
           <i class="fa fa-arrow-left"></i>
           Back to Settings
         </a>
@@ -22,83 +22,59 @@
         <table class="themed-table">
           <thead>
             <tr>
-              <th>#</th>
+              <th>ID #</th>
               <th>Size Name</th>
-              <th>Dimensions</th>
+              <th>Width (inches)</th>
+              <th>Height (inches)</th>
               <th>Price</th>
-              <th class="hide-mobile">Description</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1</td>
-              <td>4x6</td>
-              <td>4" x 6"</td>
-              <td>£5.00</td>
-              <td class="hide-mobile">Standard photo size</td>
-              <td>
-                <div class="actions">
-                  <button class="btn-icon btn-edit" title="Edit size">
-                    <i class="fa fa-edit"></i>
-                  </button>
-                  <button class="btn-icon btn-delete" title="Delete size">
-                    <i class="fa fa-trash"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>5x7</td>
-              <td>5" x 7"</td>
-              <td>£8.00</td>
-              <td class="hide-mobile">Medium print</td>
-              <td>
-                <div class="actions">
-                  <button class="btn-icon btn-edit" title="Edit size">
-                    <i class="fa fa-edit"></i>
-                  </button>
-                  <button class="btn-icon btn-delete" title="Delete size">
-                    <i class="fa fa-trash"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>8x10</td>
-              <td>8" x 10"</td>
-              <td>£12.00</td>
-              <td class="hide-mobile">Large print</td>
-              <td>
-                <div class="actions">
-                  <button class="btn-icon btn-edit" title="Edit size">
-                    <i class="fa fa-edit"></i>
-                  </button>
-                  <button class="btn-icon btn-delete" title="Delete size">
-                    <i class="fa fa-trash"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>11x14</td>
-              <td>11" x 14"</td>
-              <td>£20.00</td>
-              <td class="hide-mobile">Extra large print</td>
-              <td>
-                <div class="actions">
-                  <button class="btn-icon btn-edit" title="Edit size">
-                    <i class="fa fa-edit"></i>
-                  </button>
-                  <button class="btn-icon btn-delete" title="Delete size">
-                    <i class="fa fa-trash"></i>
-                  </button>
-                </div>
-              </td>
-            </tr>
+            @foreach($picture_sizes as $picture_size)
+              <tr>
+                <form 
+                  action="{{ route('picture-sizes.update', ['picture_size' => $picture_size]) }}" 
+                  method="post" 
+                  id="edit-picture-size-form-{{ $picture_size->pic_size_id }}"
+                >
+                  @csrf
+                  @method('PATCH')
+                  <td>{{ $picture_size->pic_size_id }}</td>
+                  <td>
+                    <label for="pic_size_label" hidden>Picture size name</label>
+                    <input type="text" name="pic_size_label" value="{{ $picture_size->pic_size_label }}" required>
+                  </td>
+                  <td>
+                    <label for="pic_size_width" hidden>Picture size width</label>
+                    <input type="text" name="pic_size_width" value="{{ $picture_size->pic_size_width }}" required>
+                  </td>
+                  <td>
+                    <label for="pic_size_height" hidden>Picture size height</label>
+                    <input type="text" name="pic_size_height" value="{{ $picture_size->pic_size_height }}" required>
+                  </td>
+                  <td>
+                    <label for="pic_size_price" hidden>Picture size price</label>
+                    <span>£</span>
+                    <input type="text" name="pic_size_price" value="{{ $picture_size->pic_size_price }}" require>
+                  </td>
+                </form>
+                <td>
+                  <div class="actions">
+                    <button class="btn-icon btn-edit" form="edit-picture-size-form-{{ $picture_size->pic_size_id }}" title="Edit size">
+                      <i class="fa fa-edit"></i>
+                    </button>
+                    <form action="{{ route('picture-sizes.destroy', ['picture_size' => $picture_size]) }}" method="post">
+                      @csrf
+                      @method('DELETE')
+                      <button class="btn-icon btn-delete" title="Delete size">
+                        <i class="fa fa-trash"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            @endforeach
           </tbody>
         </table>
       </div>

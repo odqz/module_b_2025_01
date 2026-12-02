@@ -8,7 +8,7 @@
       </div>
 
       <div class="settings-grid">
-        <a href="categories.html" class="setting-card">
+        <a href="{{ route('categories.index') }}" class="setting-card">
           <div class="setting-icon">
             <i class="fa fa-tags"></i>
           </div>
@@ -21,7 +21,7 @@
           </div>
         </a>
 
-        <a href="picture-sizes.html" class="setting-card">
+        <a href="{{ route('picture-sizes.index') }}" class="setting-card">
           <div class="setting-icon">
             <i class="fa fa-ruler"></i>
           </div>
@@ -34,7 +34,7 @@
           </div>
         </a>
 
-        <a href="users.html" class="setting-card">
+        <a href="{{ route('users.index') }}" class="setting-card">
           <div class="setting-icon">
             <i class="fa fa-users"></i>
           </div>
