@@ -12,7 +12,7 @@ class PictureController extends Controller
      */
     public function index()
     {
-        return view('pictures.index');
+        return view('pictures.index', ['pictures' => Picture::all()]);
     }
 
     /**

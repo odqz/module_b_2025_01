@@ -12,7 +12,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        return view('settings.users.index');
+        return view('settings.users.index', ['users' => User::all()]);
     }
 
     /**
@@ -28,7 +28,16 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email',
+            'password' => 'required|string',
+            'password_confirmation' => 'required|string|same:password_confirmation', 
+        ]);
+
+        User::create($validated);
+
+        return redirect()->route('users.index');
     }
 
     /**
@@ -52,7 +61,7 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        //
+        dd($request->all(), $user);
     }
 
     /**
@@ -60,6 +69,8 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+        $user->delete();
+
+        return redirect()->route('users.index');
     }
 }

@@ -24,7 +24,7 @@
           <tbody>
             @foreach($orders as $order)
               <tr>
-                <td><a href="order-show.html">#ORD-0{{ $order->order_id < 10 ? "0$order->order_id" : $order->order_id }}</a></td>
+                <td><a href="order-show.html">#ORD0{{ $order->order_id }}</a></td>
                 <td>{{ $order->customer->cust_fname }} {{ $order->customer->cust_lname }}</td>
                 <td>{{ $order->order_date }}</td>
                 <td>N/A</td>

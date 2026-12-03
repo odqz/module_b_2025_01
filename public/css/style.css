@@ -2,6 +2,7 @@
 @import url('./dashboard.css');
 @import url('./auth/login.css');
 @import url('./events/events.css');
+@import url('./events/events-show.css');
 @import url('./orders/orders.css');
 @import url('./pictures/pictures.css');
 @import url('./settings/categories/categories.css');
