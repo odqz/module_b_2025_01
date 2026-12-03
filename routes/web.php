@@ -20,7 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/logout', [AuthController::class, 'destroy']);
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('/events', EventController::class)->only(['index', 'store', 'update', 'destroy'])->name('events', EventController::class);
+    // Route::resource('/events', EventController::class)->only(['index', 'store', 'update', 'destroy'])->name('events', EventController::class);
+    Route::resource('/events', EventController::class)->name('events', EventController::class);
     Route::resource('/pictures', PictureController::class)->only(['index', 'store', 'update', 'destroy'])->name('pictures', PictureController::class);
     Route::resource('/orders', OrderController::class)->only(['index', 'update', 'destroy'])->name('orders', OrderController::class);
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
