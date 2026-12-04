@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
@@ -13,6 +14,12 @@ class EventController extends Controller
     public function index()
     {
         return view('events.index', ['events' => Event::all()]);
+    }
+
+
+    public function publicEvents()
+    {
+        return view('events.public-events', ['events' => Event::where('event_type', 'public')->get()]);
     }
 
     /**
@@ -36,7 +43,10 @@ class EventController extends Controller
      */
     public function show(Event $event)
     {
-        return view('events.show', ['event' => $event]);
+        if (Auth::check() || $event->event_type == 'public')
+            return view('events.show', ['event' => $event]);
+
+        abort(404);
     }
 
     /**

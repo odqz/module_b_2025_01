@@ -53,6 +53,13 @@
           </button>
         </form>
       </div>
+      @elseif (!request()->is('login'))
+        <a href="/login">
+          <button type="submit" class="btn-logout">
+            <i class="fa fa-sign-out-alt"></i>
+            <span class="btn-text">Back to login</span>
+          </button>
+        </a>
       @endif
     </div>
   </header>

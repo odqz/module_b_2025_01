@@ -48,14 +48,14 @@
           <p>View events without signing in</p>
         </div>
 
-        <a href="public-events.html" class="guest-button">
+        <a href="{{ route('public-events.index') }}" class="guest-button">
           <i class="fa fa-calendar-alt"></i>
           <span>View Public Events</span>
         </a>
 
         <div class="divider"><span>OR</span></div>
 
-        <form class="access-code-form">
+        <form class="access-code-form" action="{{ route('verify-access-code') }}" method="post">
           <div class="form-group">
             <label for="access_code">Have an Access Code?</label>
             <input
