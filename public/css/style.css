@@ -10,6 +10,7 @@
 @import url('./settings/users/users.css');
 @import url('./settings/settings.css');
 @import url('./form/form.css');
+@import url('./public-events/public-events.css');
 
 /* Custom Fonts */
 @font-face {

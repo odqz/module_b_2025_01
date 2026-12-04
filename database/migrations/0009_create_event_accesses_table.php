@@ -12,9 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('event_accesses', function (Blueprint $table) {
-            $table->id();
+            $table->id('event_access_id');
             $table->foreignId('event_id')->constrained('events', 'event_id')->onDelete('cascade');
             $table->foreignId('cust_id')->constrained('customers', 'cust_id')->onDelete('cascade');
+            $table->text('access_code');
+            $table->boolean('is_active');
         });
     }
 
