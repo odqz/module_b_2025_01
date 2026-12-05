@@ -33,11 +33,11 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        if (Auth::attempt($validated)) {
+        if (Auth::attempt($validated))
             return redirect()->route('dashboard')->with('success', 'You have logged in successfully.');
-        } else {
-            return redirect('/login')->with('error', 'The provided credentials are invalid.');
-        }
+        
+        return redirect('/login')->with('error', 'The provided credentials are invalid.');
+        
     }
 
     /**

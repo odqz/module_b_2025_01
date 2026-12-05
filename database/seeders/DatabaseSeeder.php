@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
           OrderSeeder::class,
           PictureSizeSeeder::class,
           OrderPictureSeeder::class,
+          EventAccessSeeder::class,
         ]);
     }
 }
